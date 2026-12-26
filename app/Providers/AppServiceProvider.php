@@ -65,6 +65,8 @@ class AppServiceProvider extends ServiceProvider
                 'currentOrganisation' => $organisation,
                 // Only owners can choose, so nobody else is asked to.
                 'choosePlan' => $organisation && $user->can('manageBilling', $organisation) && app(Billing::class)->needsPlanChoice($organisation),
+                'startTrial' => $organisation && $user->can('manageBilling', $organisation) && app(Billing::class)->canStartTrial($organisation),
+                'onTrial' => $organisation && app(Billing::class)->onTrial($organisation),
                 'organisations' => $user ? $current->available($user) : collect(),
                 'taskScope' => $scope,
                 'sidebarRepositories' => $repositories,
