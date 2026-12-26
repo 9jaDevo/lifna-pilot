@@ -6,7 +6,9 @@ use App\Enums\OrganisationRole;
 use App\Models\Organisation;
 use App\Models\ProjectRepository;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Support\Facades\DB;
+use Stripe\Subscription as StripeSubscription;
 
 class Billing
 {
@@ -17,6 +19,7 @@ class Billing
     public function __construct(
         private readonly LaunchOffer $launchOffer,
         private readonly StripeCoupons $coupons,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function enabled(): bool
@@ -39,6 +42,29 @@ class Billing
     public function limited(Organisation $organisation): bool
     {
         return $this->enabled() && ! $this->onTeamPlan($organisation);
+    }
+
+    /** Nobody has picked a plan for this team yet, so its owners are reminded to (decision A86). */
+    public function needsPlanChoice(Organisation $organisation): bool
+    {
+        if (! $this->limited($organisation) || $organisation->starter_chosen_at !== null) {
+            return false;
+        }
+
+        // A plan that ended was still chosen. A first payment that never went through was not.
+        $subscription = $organisation->subscription(self::SUBSCRIPTION);
+
+        return $subscription === null || in_array($subscription->stripe_status, [StripeSubscription::STATUS_INCOMPLETE, StripeSubscription::STATUS_INCOMPLETE_EXPIRED], true);
+    }
+
+    public function chooseStarter(Organisation $organisation, User $actor): void
+    {
+        if (! $this->needsPlanChoice($organisation)) {
+            return;
+        }
+
+        $organisation->forceFill(['starter_chosen_at' => now()])->save();
+        $this->audit->record($organisation, $actor, 'billing.starter_chosen', $organisation);
     }
 
     public function paidSeats(Organisation $organisation): int

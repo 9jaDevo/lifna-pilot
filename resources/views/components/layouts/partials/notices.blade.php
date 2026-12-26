@@ -20,6 +20,18 @@
         </x-slot:actions>
     </x-lifna::alert>
 @endif
+{{-- Stays on every page until an owner picks a plan. Back from checkout, the page says the payment is being confirmed instead. --}}
+@if (($choosePlan ?? false) && request()->query('checkout') !== 'done')
+    @php($onBilling = request()->routeIs('settings.billing'))
+    <x-lifna::alert tone="info" icon="lucide:credit-card" title="Choose a plan" :class="$class" data-choose-plan>
+        {{ $currentOrganisation->name }} hasn't chosen a plan yet. {{ $onBilling ? 'Stay on Starter for free, or choose the Team plan below.' : 'Stay on Starter for free, or move to the Team plan.' }}
+        @unless ($onBilling)
+            <x-slot:actions>
+                <x-lifna::button :href="route('settings.billing')" size="sm" variant="secondary">See plans</x-lifna::button>
+            </x-slot:actions>
+        @endunless
+    </x-lifna::alert>
+@endif
 @if (session('error') && session('plan_limit'))
     <x-plan-limit :message="session('error')" :organisation="$currentOrganisation" :class="$class" />
 @elseif (session('error'))

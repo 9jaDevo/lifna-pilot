@@ -30,6 +30,7 @@ class BillingController extends Controller
 
         return view('settings.billing', [
             'organisation' => $organisation,
+            'needsPlanChoice' => $this->billing->needsPlanChoice($organisation),
             'onTeamPlan' => $this->billing->onTeamPlan($organisation),
             'freePlan' => $organisation->hasFreePlan() && ! $this->billing->paying($organisation),
             'subscription' => $subscription,
@@ -69,6 +70,19 @@ class BillingController extends Controller
         $this->audit->record($organisation, $request->user(), 'billing.checkout_started', $organisation, ['interval' => $data['interval']]);
 
         return redirect()->away($url);
+    }
+
+    public function starter(Request $request): RedirectResponse
+    {
+        $organisation = $this->organisation($request);
+
+        if ($this->billing->onTeamPlan($organisation)) {
+            return back()->with('status', 'This team is already on the Team plan.');
+        }
+
+        $this->billing->chooseStarter($organisation, $request->user());
+
+        return to_route('settings.billing')->with('status', "{$organisation->name} is on Starter. You can move to the Team plan here at any time.");
     }
 
     public function portal(Request $request): RedirectResponse

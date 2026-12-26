@@ -67,6 +67,12 @@
                     <x-lifna::usage-meter label="Owners, admins and developers (including invitations)" :used="$usage['paid_seats']['used']" :quota="$usage['paid_seats']['limit']" unit="" :decimals="0" />
                     <x-lifna::usage-meter label="Tasks this month" :used="$usage['tasks']['used']" :quota="$usage['tasks']['limit']" unit="" :decimals="0" />
                 </div>
+                @if ($needsPlanChoice)
+                    <form method="POST" action="{{ route('settings.billing.starter') }}" class="mt-5" data-choose-starter>
+                        @csrf
+                        <x-lifna::button variant="secondary" icon="lucide:check">Stay on Starter</x-lifna::button>
+                    </form>
+                @endif
             </x-lifna::card>
 
             @if ($organisation->hasDiscount())
