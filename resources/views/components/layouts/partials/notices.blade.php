@@ -23,10 +23,22 @@
 {{-- Stays on every page until an owner picks a plan. Back from checkout, the page says the payment is being confirmed instead. --}}
 @if (($choosePlan ?? false) && request()->query('checkout') !== 'done')
     @php($onBilling = request()->routeIs('settings.billing'))
-    <x-lifna::alert tone="info" icon="lucide:credit-card" title="Choose a plan" :class="$class" data-choose-plan>
-        {{ $currentOrganisation->name }} hasn't chosen a plan yet. {{ $onBilling ? 'Stay on Starter for free, or choose the Team plan below.' : 'Stay on Starter for free, or move to the Team plan.' }}
+    @php($trialEnds = $currentOrganisation->trial_ends_at?->format('j F Y'))
+    <x-lifna::alert tone="info" icon="lucide:credit-card" :title="$onTrial ? 'Team plan trial' : 'Choose a plan'" :class="$class" data-choose-plan>
+        @if ($onTrial)
+            {{ $currentOrganisation->name }} has the Team plan free until {{ $trialEnds }}. Choose what happens after that{{ $onBilling ? ' below' : '' }}.
+        @elseif ($trialEnds)
+            {{ $currentOrganisation->name }}'s trial ended on {{ $trialEnds }}. {{ $onBilling ? 'Stay on Starter for free, or choose the Team plan below.' : 'Stay on Starter for free, or move to the Team plan.' }}
+        @elseif ($startTrial)
+            {{ $currentOrganisation->name }} hasn't chosen a plan yet. {{ $onBilling ? 'Stay on Starter for free, try the Team plan, or choose it below.' : 'Stay on Starter for free, or try the Team plan with no card.' }}
+        @else
+            {{ $currentOrganisation->name }} hasn't chosen a plan yet. {{ $onBilling ? 'Stay on Starter for free, or choose the Team plan below.' : 'Stay on Starter for free, or move to the Team plan.' }}
+        @endif
         @unless ($onBilling)
             <x-slot:actions>
+                @if ($startTrial)
+                    <x-start-trial size="sm" />
+                @endif
                 <x-lifna::button :href="route('settings.billing')" size="sm" variant="secondary">See plans</x-lifna::button>
             </x-slot:actions>
         @endunless
