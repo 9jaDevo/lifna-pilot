@@ -31,16 +31,32 @@
             </x-lifna::card>
         @elseif ($onTeamPlan)
             <x-lifna::card :level="2" title="Team plan" subtitle="Unlimited active repositories and tasks. Reviewers and viewers stay free.">
-                <div class="flex flex-wrap items-center gap-3">
+                @php
+                    $interval = $yearly ? 'yearly' : 'monthly';
+                    $seatNow = ($launchSeatPrice ?? $seatPrice)[$interval];
+                    $total = $seatNow * $subscription->quantity * ($yearly ? 12 : 1);
+                @endphp
+                <div class="flex flex-wrap items-center gap-2">
                     <x-lifna::badge tone="success" icon="lucide:check">Active</x-lifna::badge>
-                    <p class="text-sm text-fg-muted" data-plan-summary>
-                        {{ $subscription->quantity }} {{ \Illuminate\Support\Str::plural('seat', $subscription->quantity) }}
-                        at {{ $money($yearly ? $seatPrice['yearly'] : $seatPrice['monthly']) }} a seat a month, paid {{ $yearly ? 'yearly' : 'monthly' }}.
-                    </p>
+                    @if ($launchSeatPrice)
+                        <x-lifna::badge tone="purple">Go-live offer: {{ $organisation->discount_percent }}% off</x-lifna::badge>
+                    @endif
                 </div>
+                <p class="mt-3 text-3xl font-semibold tabular-nums text-fg" data-seat-price>{{ $money($seatNow) }}<span class="text-sm font-normal text-fg-muted"> a seat a month</span></p>
                 @if ($launchPriceEnds)
-                    <p class="mt-3 text-sm text-fg-muted" data-discount>Your go-live offer takes {{ $organisation->discount_percent }}% off that until {{ $launchPriceEnds->format('j F Y') }}. Your invoices show the discount.</p>
-                @elseif ($organisation->hasDiscount() && ! $hasLaunchPrice)
+                    <p class="mt-1 text-sm font-medium text-fg" data-discount>
+                        {{-- A cancelled plan never reaches the full price. --}}
+                        @if ($subscription->onGracePeriod())
+                            The full price is {{ $money($seatPrice[$interval]) }}.
+                        @else
+                            Until {{ $launchPriceEnds->format('j F Y') }}, then {{ $money($seatPrice[$interval]) }} a seat a month.
+                        @endif
+                    </p>
+                @endif
+                <p class="mt-1 text-sm text-fg-muted" data-plan-summary>
+                    {{ $subscription->quantity }} {{ \Illuminate\Support\Str::plural('seat', $subscription->quantity) }}, paid {{ $interval }}: {{ $money($total) }} a {{ $yearly ? 'year' : 'month' }}{{ $organisation->hasDiscount() && ! $hasLaunchPrice ? ' before your discount' : '' }}, plus VAT where it applies.
+                </p>
+                @if ($organisation->hasDiscount() && ! $hasLaunchPrice)
                     <p class="mt-3 text-sm text-fg-muted" data-discount>Includes {{ $organisation->discount_percent }}% off{{ $organisation->discount_months ? ' for your first '.trans_choice(':count month|:count months', $organisation->discount_months) : '' }}. Your invoices show the discount.</p>
                 @endif
                 @if ($subscription->onGracePeriod())
