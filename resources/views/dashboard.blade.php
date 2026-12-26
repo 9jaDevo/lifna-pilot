@@ -183,7 +183,7 @@
                     <p class="mt-1 max-w-2xl text-sm text-fg-muted">Nothing needs you and no tasks are open. {{ $canStart ? 'Pilot writes a plan first and waits for approval before it changes any code.' : 'Tasks show up here when someone starts one.' }}</p>
                     @if ($canStart)
                         <div class="mt-4 flex flex-wrap gap-2">
-                            <x-lifna::button :href="route('tasks.new')" icon="lucide:ticket">Pick up a ticket</x-lifna::button>
+                            <x-lifna::button :href="route('tasks.new', ['connect' => 1])" icon="lucide:ticket">Pick up a ticket</x-lifna::button>
                             <x-lifna::button :href="route('tasks.create')" icon="lucide:pencil" variant="secondary">Describe a new task</x-lifna::button>
                         </div>
                     @endif
