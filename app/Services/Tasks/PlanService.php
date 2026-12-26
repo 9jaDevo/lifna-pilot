@@ -68,6 +68,8 @@ class PlanService
                 'body' => trim(preg_replace(['#<test_steps>.*?</test_steps>#s', '#<merge_order>.*?</merge_order>#s', '#<add_to>.*?</add_to>#s', '#<builds_on>.*?</builds_on>#s'], '', $match[1])),
                 'target' => $target,
                 'builds_on' => $buildsOn,
+                // The copies this reply was written from, so what is approved and built is what was looked at.
+                'designs' => $reply->designs,
                 'test_steps' => $steps === '' ? null : mb_substr($steps, 0, self::MAX_TEST_STEPS),
             ]);
 
