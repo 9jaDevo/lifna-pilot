@@ -53,8 +53,8 @@ Right (fixed, ~380 px): conversation with the agent, execution progress (stage s
 - **Tests**: automated results separate from manual testing instructions.
 - **Preview**: URL, status, source commit, health, last deploy, testing instructions, record feedback, approve acceptance.
 
-### Workflow builder
-Vertical list of stages (not a free-form canvas): drag to reorder, toggle enable, assign reviewers. Stage type shown by icon and colour: automated (grey), AI (purple), human review (amber), preview (blue), condition (outline). Stages locked by agency policy show a lock and cannot be disabled. A run view reuses the same list with the current stage, the responsible person and failures highlighted.
+### Workflow wizard
+One question per step (Plan, Build, Pull request, Testing, Jira ticket, Security scan), then Check and publish: what happens to every task in the four states, what changed since the published version, and the fixed parts people always do. Wide screens list every step with its answer and open any of them; phones show progress and Skip to the end. A workflow that stops at the plan leaves out the questions about pull requests, testing and scans.
 
 ### Projects, Agents, Integrations, Settings
 Standard Lifna list + detail pages built from `card`, `page-header`, `badge` and `empty-state`.
