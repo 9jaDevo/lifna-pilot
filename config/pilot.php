@@ -132,6 +132,9 @@ return [
             'months' => 12,
             'ends_on' => env('PILOT_LAUNCH_DISCOUNT_ENDS', '2027-03-31'),
         ],
+        // Days of the Team plan a team can try once, with no card (decision A87). 0 stops offering it; trials
+        // already running carry on to their end date.
+        'trial_days' => (int) env('PILOT_TRIAL_DAYS', 14),
         // What a team gets on Starter, the free plan. Reviewers and viewers never count as people here.
         // An active repository is one connected to the team in Pilot (listed under Repositories). Removing it from
         // Pilot frees its place; its finished tasks stay. Workflow building and security updates are on every plan.

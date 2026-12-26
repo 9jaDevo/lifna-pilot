@@ -17,6 +17,10 @@
         ['Are prices in pounds?', 'Yes, plus VAT where it applies. Teams start on Starter and can upgrade at any time.'],
     ];
 
+    if ($trialDays) {
+        array_unshift($faq, ['How does the free trial work?', 'Sign up, then start the trial from the reminder in Pilot or the billing page. Your team has the Team plan for '.$trialDays.' days, with no card. When it ends, choose the Team plan or carry on with Starter: nothing is deleted, and nothing is charged unless you choose to pay. Each team can have one trial, before its first Team plan.'.($launchOffer ? ' The go-live offer still applies afterwards if you choose Team before it closes.' : '')]);
+    }
+
     if ($launchOffer) {
         $intro = $launchOffer->seatPrice();
         array_unshift($faq, ['How does the go-live offer work?', 'Choose the Team plan by '.$launchOffer->endsOn()->format('j F Y').' and each seat is '.$money($intro['monthly']).' a month, or '.$money($intro['yearly']).' a month paid yearly, for your first '.$launchOffer->months().' months. After that it is '.$money($seatPrice['monthly']).', or '.$money($seatPrice['yearly']).' paid yearly. It applies to a team\'s first Team plan, checkout adds it for you, and you can cancel before the price changes.']);
