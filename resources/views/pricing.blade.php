@@ -3,8 +3,9 @@
     $start = $canRegister ? route('register') : route('login');
     $nav = [
         ['How it works', route('home').'#how-it-works', false],
+        ['Connections', route('home').'#connections', false],
+        ['Workflows', route('home').'#workflows', false],
         ['Teams', route('home').'#teams', false],
-        ['Security', 'https://lifna.io/security-updates/', false],
         ['Self-host', route('home').'#self-host', false],
         ['Pricing', route('pricing'), true],
     ];

@@ -42,7 +42,8 @@ class BillingController extends Controller
             'overLimits' => $this->billing->overLimits($organisation),
             'seatPrice' => config('pilot.billing.seat_price'),
             'launchOffer' => $this->launchOffer->availableTo($organisation) ? $this->launchOffer : null,
-            'launchPriceEnds' => $this->launchOffer->endsFor($organisation),
+            'launchPriceEnds' => $launchPriceEnds = $this->launchOffer->endsFor($organisation),
+            'launchSeatPrice' => $launchPriceEnds ? $this->launchOffer->seatPrice($organisation->discount_percent) : null,
             'hasLaunchPrice' => $this->launchOffer->isLaunchCoupon($organisation->stripe_coupon_id),
             'justSubscribed' => $request->query('checkout') === 'done',
         ]);
