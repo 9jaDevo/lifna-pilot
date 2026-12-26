@@ -1,6 +1,6 @@
 # Billing
 
-Paid plans are for Lifna-managed Pilot. A self-hosted install leaves `PILOT_BILLING` off: there is no billing page, no Stripe webhook and no plan limits. See decisions A21, A22, A83 and A86.
+Paid plans are for Lifna-managed Pilot. A self-hosted install leaves `PILOT_BILLING` off: there is no billing page, no Stripe webhook and no plan limits. See decisions A21, A22, A83 and A88.
 
 ## Plans
 
@@ -20,7 +20,7 @@ A failed payment keeps the Team plan while Stripe retries (`Cashier::keepPastDue
 
 ## Choosing a plan
 
-Every team starts with Starter's limits, but that isn't the same as choosing it. Until someone chooses, the team's owners see a "Choose a plan" reminder on every page, with a link to the billing page (decision A86). It goes when an owner presses **Stay on Starter**, subscribes, or a super admin gives the team a free plan. If that free plan ends and nobody has chosen, it comes back. A team whose subscription ended has already chosen, so it isn't asked again. Other members never see it, because only owners can choose.
+Every team starts with Starter's limits, but that isn't the same as choosing it. Until someone chooses, the team's owners see a "Choose a plan" reminder on every page, with a link to the billing page (decision A88). It goes when an owner presses **Stay on Starter**, subscribes, or a super admin gives the team a free plan. If that free plan ends and nobody has chosen, it comes back. A team whose subscription ended has already chosen, so it isn't asked again. Other members never see it, because only owners can choose.
 
 The choice is `organisations.starter_chosen_at`, recorded in the audit trail as `billing.starter_chosen`.
 

@@ -15,14 +15,17 @@ return [
     'email_verification' => (bool) env('PILOT_EMAIL_VERIFICATION', true),
 
     'ai' => [
-        // Models a team can pick for the task chat. The first is the default.
+        // Models a team can pick for the task chat. The first is the default. Opus 5.6 and Fable 5.2 only work where
+        // Anthropic keeps the account's data for 30 days, so Opus 5.5 stays for teams whose account keeps none.
         'chat_models' => [
-            'claude-opus-5-5' => 'Claude Opus 5.5 (best results)',
-            'claude-sonnet-5-5' => 'Claude Sonnet 5.5 (about half the cost)',
+            'claude-opus-5-6' => 'Claude Opus 5.6 (better results)',
+            'claude-sonnet-5-6' => 'Claude Sonnet 5.6 (about half the cost of Opus)',
+            'claude-fable-5-2' => 'Claude Fable 5.2 (most capable, about twice the cost of Opus)',
+            'claude-opus-5-5' => 'Claude Opus 5.5 (for Anthropic accounts that keep no data)',
         ],
 
-        // Thinking effort for the agent's repository lookups and for building the change. Sonnet 5.5
-        // defaults to high; medium spends fewer thinking tokens and lookups on multi-step tool use.
+        // Thinking effort for the agent's replies, repository lookups and builds. Always sent, because the models'
+        // own defaults differ: Fable 5.2 defaults to high, which spends more thinking tokens and lookups.
         'agent_effort' => env('PILOT_AGENT_EFFORT', 'medium'),
 
         // Small jobs such as naming a task use the cheapest model.
@@ -50,9 +53,17 @@ return [
         // US dollars per million tokens, used only for Pilot's own spend estimates.
         // Prices change: check https://platform.claude.com/docs/en/about-claude/pricing and edit here.
         'prices' => [
+            'claude-fable-5-2' => ['input' => 8.00, 'output' => 40.00, 'cache_read' => 0.20, 'cache_write' => 10.00, 'cache_write_1h' => 16.00],
+            'claude-opus-5-6' => ['input' => 4.00, 'output' => 20.00, 'cache_read' => 0.20, 'cache_write' => 5.00, 'cache_write_1h' => 8.00],
+            'claude-sonnet-5-6' => ['input' => 2.00, 'output' => 10.00, 'cache_read' => 0.10, 'cache_write' => 2.50, 'cache_write_1h' => 4.00],
             'claude-opus-5-5' => ['input' => 4.00, 'output' => 20.00, 'cache_read' => 0.20, 'cache_write' => 5.00, 'cache_write_1h' => 8.00],
             'claude-sonnet-5-5' => ['input' => 2.00, 'output' => 10.00, 'cache_read' => 0.10, 'cache_write' => 2.50, 'cache_write_1h' => 4.00],
             'claude-haiku-5-5' => ['input' => 0.10, 'output' => 0.50, 'cache_read' => 0.01, 'cache_write' => 0.125, 'cache_write_1h' => 0.20],
+            // Not offered, but Anthropic may answer with one of these when the chosen model declines a request.
+            'claude-fable-5-1' => ['input' => 10.00, 'output' => 50.00, 'cache_read' => 0.25, 'cache_write' => 12.50, 'cache_write_1h' => 20.00],
+            'claude-opus-5' => ['input' => 5.00, 'output' => 25.00, 'cache_read' => 0.50, 'cache_write' => 6.25, 'cache_write_1h' => 10.00],
+            'claude-opus-4-8' => ['input' => 5.00, 'output' => 25.00, 'cache_read' => 0.50, 'cache_write' => 6.25, 'cache_write_1h' => 10.00],
+            'claude-sonnet-5' => ['input' => 2.00, 'output' => 10.00, 'cache_read' => 0.20, 'cache_write' => 2.50, 'cache_write_1h' => 4.00],
         ],
     ],
 

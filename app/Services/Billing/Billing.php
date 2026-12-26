@@ -44,7 +44,7 @@ class Billing
         return $this->enabled() && ! $this->onTeamPlan($organisation);
     }
 
-    /** Nobody has picked a plan for this team yet, so its owners are reminded to (decision A86). */
+    /** Nobody has picked a plan for this team yet, so its owners are reminded to (decision A88). */
     public function needsPlanChoice(Organisation $organisation): bool
     {
         if (! $this->limited($organisation) || $organisation->starter_chosen_at !== null) {
