@@ -68,7 +68,7 @@ CI runs Pint, `composer audit`, `npm test` (the conversation's scripts, in `test
 | `app/Services/Notifications/` | Push notifications and the number on the app icon (`docs/notifications.md`) |
 | `app/Services/` | All business logic |
 | `app/Policies/` | Authorisation; reuse, never bypass |
-| `docs/` | Architecture, threat model, roadmap, API contracts, decisions |
+| `docs/` | Architecture, threat model, API contracts, decisions. Planned work is in GitHub Issues (`docs/roadmap.md`) |
 
 ## Before you build
 
