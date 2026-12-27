@@ -46,7 +46,8 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    // Never in production, whatever APP_DEBUG says: a debug page shows environment values and queries to anyone who hits an error.
+    'debug' => env('APP_ENV', 'production') !== 'production' && env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
