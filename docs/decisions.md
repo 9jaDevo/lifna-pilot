@@ -101,9 +101,9 @@ The project owner accepted the recommendations below. The D numbers are kept so 
 | --- | --- |
 | D2 | Clean-room implementation. Private Lifna code is copied only for pieces the owner names explicitly. |
 | D3 | Self-hosted workers run jobs in gVisor (`runsc`) containers by default. Plain Docker only behind an explicit "trusted workloads" setting. Lifna-managed workers use the managed sandbox chosen in D9. |
-| D4 | An `AgentRuntime` interface. The first runtime wraps one existing open-source coding agent that supports both Ollama and cloud models; which one is chosen by a short evaluation in roadmap step 10. A minimal built-in loop is the fallback. |
+| D4 | An `AgentRuntime` interface. The first runtime wraps one existing open-source coding agent that supports both Ollama and cloud models; which one is chosen by a short evaluation in issue #226. A minimal built-in loop is the fallback. |
 | D5 | GitHub App with per-repository installation tokens. Fine-grained personal access tokens only for local development. |
-| D6 | Laravel's own authentication (via Laravel Fortify) now; OIDC/SAML for agencies in phase 3. |
+| D6 | Laravel's own authentication (via Laravel Fortify) now; OIDC/SAML for agencies later (issue #261). |
 | D7 | All model calls are proxied through the control plane. Provider keys never enter a sandbox. |
 | D8 | Security reports through GitHub private vulnerability reporting until a dedicated address exists. |
 | D9 | Vercel Sandbox for Lifna-managed workers, behind the worker adapter. Revisit when an EU provider meets the requirements in `docs/hosting.md`. Vallic Cloud was ruled out on 12 Dec 2026 (no egress allowlist, no root containers); Bunny is waiting on its egress gateway. |
