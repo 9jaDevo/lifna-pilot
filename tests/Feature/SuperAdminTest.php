@@ -78,7 +78,8 @@ test('a super admin without two-factor authentication sets it up before the area
     $user->forceFill(['two_factor_secret' => null, 'two_factor_confirmed_at' => null])->save();
 
     $this->actingAs($user)->withSession(['auth.password_confirmed_at' => time()])
-        ->get(route('admin.teams'))->assertRedirect(route('settings.two-factor.setup'))->assertSessionHas('error');
+        ->get(route('admin.teams'))->assertRedirect(route('settings.two-factor.setup'));
+    $this->get(route('settings.two-factor.setup'))->assertOk()->assertSee('The super admin area needs a code from your phone');
     $this->post(route('admin.users.block', User::factory()->create()))->assertRedirect(route('settings.two-factor.setup'));
     $this->get(route('dashboard'))->assertOk();
 

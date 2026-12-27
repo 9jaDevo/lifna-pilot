@@ -20,8 +20,8 @@ class EnsureSuperAdmin
                 $request->session()->put(EnsureTwoFactorWhenRequired::RETURN_TO, $request->fullUrl());
             }
 
-            return redirect()->route('settings.two-factor.setup')
-                ->with('error', 'The super admin area needs two-factor authentication. Set it up to carry on.');
+            // That page says why. A flashed message would be used up by the password page in between.
+            return redirect()->route('settings.two-factor.setup');
         }
 
         return $next($request);
