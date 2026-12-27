@@ -379,7 +379,8 @@ test('a team never uses another team\'s Upsun token, even with the same project 
     Http::assertNothingSent();
 
     // Team B's admin can't see or remove team A's token, or edit team A's repository link.
-    $this->get(route('settings.hosting'))->assertOk()->assertDontSee('1111');
+    // The label shown beside a connected token's last characters. Those four digits alone can turn up in the page's random ids and CSRF tokens.
+    $this->get(route('settings.hosting'))->assertOk()->assertDontSee('token ending');
     $this->delete(route('settings.hosting.destroy', 'upsun'))->assertNotFound();
     $this->put(route('projects.repositories.hosting', [$projectA, $repositoryA]), ['provider' => 'upsun', 'site_id' => ''])->assertNotFound();
     expect(HostingConnection::where('organisation_id', $teamA->id)->count())->toBe(1);

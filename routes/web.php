@@ -292,6 +292,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/settings/billing', [BillingController::class, 'show'])->name('settings.billing');
     Route::post('/settings/billing/checkout', [BillingController::class, 'checkout'])->name('settings.billing.checkout');
+    Route::post('/settings/billing/trial', [BillingController::class, 'trial'])->name('settings.billing.trial');
+    Route::post('/settings/billing/starter', [BillingController::class, 'starter'])->name('settings.billing.starter');
     Route::post('/settings/billing/portal', [BillingController::class, 'portal'])->name('settings.billing.portal');
 
     Route::get('/reports/spend', [SpendReportController::class, 'show'])->name('reports.spend');
