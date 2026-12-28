@@ -7,7 +7,7 @@ Open-source, self-hostable AI development workflow platform. Pilot takes a devel
 - Teams, roles, repository connections to GitHub and GitLab, and the audit log.
 - Tasks started from a description or a GitHub, GitLab or Jira issue, with a conversation, repository context and plan review.
 - Anthropic model selection and team credentials, configurable workflows with versioned settings and required human plan approvals.
-- File edits from approved plans through the GitHub or GitLab API, with pull requests or merge requests, check results, preview links where configured, and human testing and review.
+- File edits from approved plans through the GitHub or GitLab API, with pull requests or merge requests, check results, preview links where configured, and human testing and review. On its own GitHub pull requests, Pilot can also fix failed checks and resolve merge conflicts without a new approval; a workflow can turn either off.
 - A task-first web interface for tasks, repositories, workflows, settings and integrations.
 
 **Not yet available:** isolated execution workers, local models and other AI providers. Pilot does not run repository code or tests itself; it can read checks run by the repository's CI and record human testing. See the [roadmap](docs/roadmap.md) for planned work.

@@ -4,7 +4,7 @@ Status: current implementation and agreed target architecture. Decision referenc
 
 ## Shape
 
-Today, Pilot is one Laravel application with a Blade interface and JavaScript. It reads repository files and, after plan approval, submits file edits through the GitHub or GitLab API. It can observe repository CI checks and record human testing, but does not run repository code or tests. Composer lock regeneration is an optional, restricted exception for dependency resolution (decision A40), not repository execution.
+Today, Pilot is one Laravel application with a Blade interface and JavaScript. It reads repository files and, after plan approval, submits file edits through the GitHub or GitLab API. Two follow-ups on its own GitHub pull requests need no new approval, unless the workflow turns them off: a plan that only fixes failed checks is approved automatically, and merge conflicts are resolved (decision A17). It can observe repository CI checks and record human testing, but does not run repository code or tests. Composer lock regeneration is an optional, restricted exception for dependency resolution (decision A40), not repository execution.
 
 The target architecture below adds separate isolated **execution workers** to the control plane. No microservices, no Kubernetes.
 
@@ -41,7 +41,7 @@ Each module is a folder of services, models and policies in the one app. Modules
 | Execution | Implement approved plans, then run code and tests in isolated workers | Repository API edits and PR/MR creation (`PlanImplementer`); isolated workers, leases and local test execution are planned |
 | Context | Repository retrieval, redaction and prompt assembly | Repository tools, notes and prompt secret masking (`RepositoryTools`, `RepositoryNotes`, `PromptSecrets`) |
 | Hosting | Hosting connections and previews | Registered hosting providers, preview lookup and deployment information (`app/Services/Hosting/`) |
-| Integrations | Git and ticket providers, design imports | GitHub, GitLab, Jira and Figma services; Lifna Core integration API is a draft |
+| Integrations | Git and ticket providers, design imports | GitHub, GitLab, Jira and Figma services; Lifna Cloud is connected as a hosting provider (`docs/api/lifna-hosting-v1.md`); the Lifna Core integration API is a draft |
 | Web interface | Task-first workspace, settings and reports | Blade views and JavaScript (`resources/views/`, `resources/js/`) |
 
 ## Tenancy model
